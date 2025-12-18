@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package audio;
+
+service AudioService {
+  rpc ProcessAudio (AudioRequest) returns (AudioResponse);
+}
+
+message AudioRequest {
+  bytes audio = 1;
+  string targetLanguage = 2;
+}
+
+message AudioResponse {
+  bytes audio = 1;
+}
